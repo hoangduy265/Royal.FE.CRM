@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Element — Form Modal (Light Mode)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="royal-theme.css" />
+  <style>
+    .modal-royal .btn-close { filter: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="text-center" style="max-width: 700px;">
+      <h3 class="mb-3" style="font-weight: 700; color: #212529;">UI Input Elements Template (Light Mode)</h3>
+      <p class="text-muted mb-4" style="font-size: 0.92rem;">
+        Bộ sưu tập đầy đủ các thành phần input trong Modal — Dùng làm template chuẩn cho toàn bộ dự án
+      </p>
+      <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-i-cursor text-danger me-1"></i> Text Input</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-toggle-on text-danger me-1"></i> Toggle</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-dot-circle text-danger me-1"></i> Radio</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-check-square text-danger me-1"></i> Checkbox</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-search text-danger me-1"></i> Searchable Select</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-calendar text-danger me-1"></i> Date Picker</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-upload text-danger me-1"></i> File Upload</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-sliders-h text-danger me-1"></i> Range</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-tags text-danger me-1"></i> Tags Cloud</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-lock text-danger me-1"></i> Password</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-layer-group text-danger me-1"></i> Multi-select</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border"><i class="fas fa-th-large text-danger me-1"></i> Segmented</span>
+      </div>
+      <button class="btn-trigger" data-bs-toggle="modal" data-bs-target="#formModal">
+        <i class="fas fa-edit me-2"></i> Mở Modal Form Demo
+      </button>
+    </div>
+  </div>
+
+  <!-- Form Modal Dialog -->
+  <div class="modal fade modal-royal" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content shadow-lg border-0">
+        <div class="modal-header">
+          <h5 class="modal-title text-dark">
+            <i class="fas fa-plus-circle text-danger" style="color: var(--royal-crimson) !important;"></i>
+            <span>Demo Form — Tất cả Input Elements</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="outline: none; box-shadow: none;"></button>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('✅ Form submitted successfully (Demo)!');">
+          <div class="modal-body" style="max-height: 65vh; overflow-y: auto;">
+
+            <!-- ─── Section 1: Text & Textarea ─── -->
+            <div class="section-divider"><span><i class="fas fa-pen text-danger me-1"></i> Text &amp; Textarea</span></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Tiêu đề <span class="text-danger">*</span></label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-heading"></i>
+                    <input type="text" class="form-control" required placeholder="Nhập tiêu đề...">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Mã / Code</label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-barcode"></i>
+                    <input type="text" class="form-control" placeholder="VD: PRD-001">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Email</label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" class="form-control" placeholder="email@domain.com">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Số điện thoại</label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" class="form-control" placeholder="+84 123 456 789">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group mb-2">
+                  <label class="form-label">Mô tả chi tiết</label>
+                  <textarea class="form-control" rows="3" placeholder="Nhập mô tả chi tiết..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── Section 2: Password Input ─── -->
+            <div class="section-divider"><span><i class="fas fa-lock text-danger me-1"></i> Password Input</span></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Mật khẩu mới</label>
+                  <div class="password-input-wrapper">
+                    <i class="fas fa-lock" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--royal-text-muted);font-size:0.9rem;z-index:1;"></i>
+                    <input type="password" class="form-control" style="padding-left:38px;" placeholder="••••••••" value="12345678">
+                    <button class="password-toggle" type="button" onclick="togglePassword(this)" title="Hiện/Ẩn">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Xác nhận mật khẩu</label>
+                  <div class="password-input-wrapper">
+                    <i class="fas fa-check-circle" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--royal-text-muted);font-size:0.9rem;z-index:1;"></i>
+                    <input type="password" class="form-control" style="padding-left:38px;" placeholder="Nhập lại mật khẩu">
+                    <button class="password-toggle" type="button" onclick="togglePassword(this)" title="Hiện/Ẩn">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <small class="text-muted"><i class="fas fa-info-circle me-1"></i> Nhấp icon <i class="fas fa-eye"></i> để toggle hiện/ẩn mật khẩu</small>
+              </div>
+            </div>
+
+            <!-- ─── Section 3: Toggle, Radio & Checkbox ─── -->
+            <div class="section-divider"><span><i class="fas fa-toggle-on text-danger me-1"></i> Toggle, Radio &amp; Checkbox</span></div>
+            <div class="row g-3 align-items-start">
+              <div class="col-md-4">
+                <label class="form-label">Trạng thái hoạt động</label>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                  <span style="font-size:0.88rem;">Đang hoạt động</span>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Ẩn / Hiện</label>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                  <span style="font-size:0.88rem;">Hiển thị</span>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Cho phép nhận mail</label>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                  <span style="font-size:0.88rem;">Đã bật</span>
+                </label>
+              </div>
+              <div class="col-md-6 mt-2">
+                <label class="form-label">Mức độ ưu tiên</label>
+                <div class="radio-group">
+                  <label class="radio-royal"><input type="radio" name="priority" checked> Thấp</label>
+                  <label class="radio-royal"><input type="radio" name="priority"> Trung bình</label>
+                  <label class="radio-royal"><input type="radio" name="priority"> Cao</label>
+                  <label class="radio-royal"><input type="radio" name="priority"> Khẩn cấp</label>
+                </div>
+              </div>
+              <div class="col-md-6 mt-2">
+                <label class="form-label">Loại thông báo</label>
+                <div class="d-flex flex-wrap" style="gap: 12px;">
+                  <label class="checkbox-royal"><input type="checkbox" checked> Email</label>
+                  <label class="checkbox-royal"><input type="checkbox"> SMS</label>
+                  <label class="checkbox-royal"><input type="checkbox" checked> Zalo</label>
+                  <label class="checkbox-royal"><input type="checkbox"> Push</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── Section 4: Segmented Control ─── -->
+            <div class="section-divider"><span><i class="fas fa-th-large text-danger me-1"></i> Segmented Control</span></div>
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label class="form-label">Chế độ xem <small class="text-muted">(Horizontal)</small></label>
+                <div class="segmented-control">
+                  <button class="seg-option active" type="button"><i class="fas fa-list"></i> Danh sách</button>
+                  <button class="seg-option" type="button"><i class="fas fa-th"></i> Lưới</button>
+                  <button class="seg-option" type="button"><i class="fas fa-calendar-alt"></i> Lịch</button>
+                  <button class="seg-option" type="button"><i class="fas fa-chart-bar"></i> Biểu đồ</button>
+                </div>
+              </div>
+              <div class="col-md-6 mt-2">
+                <label class="form-label">Size <small class="text-muted">(Segmented Sm)</small></label>
+                <div class="segmented-control segmented-control-sm">
+                  <button class="seg-option active" type="button">S</button>
+                  <button class="seg-option" type="button">M</button>
+                  <button class="seg-option" type="button">L</button>
+                  <button class="seg-option" type="button">XL</button>
+                </div>
+              </div>
+              <div class="col-md-6 mt-2">
+                <label class="form-label">Trạng thái <small class="text-muted">(Vertical)</small></label>
+                <div class="segmented-control vertical" style="max-width:200px;">
+                  <button class="seg-option active" type="button"><i class="fas fa-check-circle"></i> Đã duyệt</button>
+                  <button class="seg-option" type="button"><i class="fas fa-clock"></i> Chờ duyệt</button>
+                  <button class="seg-option" type="button"><i class="fas fa-times-circle"></i> Từ chối</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── Section 5: Select & Searchable Dropdown ─── -->
+            <div class="section-divider"><span><i class="fas fa-list text-danger me-1"></i> Select &amp; Searchable Dropdown</span></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Phòng ban (Select thường)</label>
+                  <select class="form-select" style="cursor:pointer;">
+                    <option>— Chọn phòng ban —</option>
+                    <option selected>Phòng IT</option>
+                    <option>Phòng Nhân sự</option>
+                    <option>Phòng Kế toán</option>
+                    <option>Phòng Kinh doanh</option>
+                    <option>Ban Giám đốc</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Nhân viên <small class="text-muted">(Searchable Dropdown)</small></label>
+                  <div class="searchable-select dropdown">
+                    <button class="form-select text-start dropdown-toggle d-flex align-items-center justify-content-between" type="button" data-bs-toggle="dropdown" style="cursor:pointer;">
+                      <span><i class="fas fa-user text-muted me-2"></i> Nguyễn Văn A</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><input class="search-input" type="text" placeholder="🔍 Tìm kiếm nhân viên..." oninput="filterItems(this)"></li>
+                      <li><a class="dropdown-item active" href="#"><i class="fas fa-user me-2 text-danger"></i> Nguyễn Văn A <span class="badge bg-danger float-end">IT</span></a></li>
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2 text-muted"></i> Trần Thị B <span class="badge bg-info float-end">HR</span></a></li>
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2 text-muted"></i> Lê Văn C <span class="badge bg-warning float-end">ACC</span></a></li>
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2 text-muted"></i> Phạm Thị D <span class="badge bg-success float-end">SALE</span></a></li>
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2 text-muted"></i> Hoàng Văn E <span class="badge bg-secondary float-end">BD</span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── Section 6: Multi-select Chips ─── -->
+            <div class="section-divider"><span><i class="fas fa-layer-group text-danger me-1"></i> Multi-select Chips</span></div>
+            <div class="row g-3">
+              <div class="col-md-12">
+                <div class="form-group mb-2">
+                  <label class="form-label">Phân quyền <small class="text-muted">(Dropdown + Chips)</small></label>
+                  <div class="multi-select-dropdown">
+                    <div class="select-trigger" onclick="toggleMultiSelect(this)">
+                      <span class="chip">Admin <i class="fas fa-times remove"></i></span>
+                      <span class="chip">Editor <i class="fas fa-times remove"></i></span>
+                      <span class="chip">Viewer <i class="fas fa-times remove"></i></span>
+                    </div>
+                    <div class="dropdown-panel">
+                      <div class="search-input">
+                        <input type="text" placeholder="🔍 Tìm kiếm quyền..." oninput="filterMultiOptions(this)">
+                      </div>
+                      <div class="option-item selected" onclick="toggleMultiOption(this)">
+                        <input type="checkbox" checked>
+                        <span class="check-label">Quản trị viên</span>
+                        <span class="count-badge">full</span>
+                      </div>
+                      <div class="option-item selected" onclick="toggleMultiOption(this)">
+                        <input type="checkbox" checked>
+                        <span class="check-label">Biên tập viên</span>
+                        <span class="count-badge">write</span>
+                      </div>
+                      <div class="option-item selected" onclick="toggleMultiOption(this)">
+                        <input type="checkbox" checked>
+                        <span class="check-label">Người xem</span>
+                        <span class="count-badge">read</span>
+                      </div>
+                      <div class="option-item" onclick="toggleMultiOption(this)">
+                        <input type="checkbox">
+                        <span class="check-label">Kiểm duyệt viên</span>
+                        <span class="count-badge">mod</span>
+                      </div>
+                      <div class="option-item" onclick="toggleMultiOption(this)">
+                        <input type="checkbox">
+                        <span class="check-label">Báo cáo viên</span>
+                        <span class="count-badge">report</span>
+                      </div>
+                    </div>
+                  </div>
+                  <small class="text-muted">Nhấp để mở dropdown, chọn checkbox để thêm/xóa chip</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── Section 7: Date, Number & Range ─── -->
+            <div class="section-divider"><span><i class="fas fa-calendar-alt text-danger me-1"></i> Date, Number &amp; Range</span></div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="form-group mb-2">
+                  <label class="form-label">Ngày bắt đầu</label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-calendar"></i>
+                    <input type="date" class="form-control" value="2026-06-18">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group mb-2">
+                  <label class="form-label">Ngày kết thúc</label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-calendar-check"></i>
+                    <input type="date" class="form-control" value="2026-12-31">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group mb-2">
+                  <label class="form-label">Số lượng</label>
+                  <div class="input-group-icon">
+                    <i class="fas fa-cubes"></i>
+                    <input type="number" class="form-control" value="1" min="0" max="999">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 mt-2">
+                <label class="form-label d-flex justify-content-between">
+                  <span>Tiến độ hoàn thành <small class="text-muted">(Range Slider)</small></span>
+                  <span class="range-value">75%</span>
+                </label>
+                <input type="range" class="range-slider" value="75" min="0" max="100" oninput="this.parentElement.querySelector('.range-value').textContent=this.value+'%'">
+              </div>
+            </div>
+
+            <!-- ─── Section 8: File Upload & Tags ─── -->
+            <div class="section-divider"><span><i class="fas fa-upload text-danger me-1"></i> File Upload &amp; Tags</span></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Tải lên tệp đính kèm</label>
+                <div class="file-upload-zone" onclick="document.getElementById('fileInput').click()">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p><strong>Kéo thả tệp vào đây</strong> hoặc nhấp để chọn</p>
+                  <small>Hỗ trợ: PDF, DOC, XLS, JPG, PNG (tối đa 10MB)</small>
+                  <input type="file" id="fileInput" style="display:none" multiple>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-2">
+                  <label class="form-label">Tags / Từ khóa</label>
+                  <div class="tag-input-wrap">
+                    <span class="tag-item">Urgent <i class="fas fa-times remove"></i></span>
+                    <span class="tag-item">High Priority <i class="fas fa-times remove"></i></span>
+                    <span class="tag-item">Frontend <i class="fas fa-times remove"></i></span>
+                    <input type="text" placeholder="Nhập tag và Enter...">
+                  </div>
+                  <small class="text-muted">Gõ tag và nhấn Enter hoặc dấu phẩy để thêm</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- ─── Section 9: Action Buttons ─── -->
+            <div class="section-divider"><span><i class="fas fa-info-circle text-danger me-1"></i> Nút hành động</span></div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary"><i class="fas fa-save me-1"></i> Lưu</button>
+              <button type="button" class="btn btn-secondary"><i class="fas fa-times me-1"></i> Hủy</button>
+              <button type="button" class="btn btn-outline-success"><i class="fas fa-check me-1"></i> Duyệt</button>
+              <button type="button" class="btn btn-outline-warning"><i class="fas fa-pen me-1"></i> Sửa</button>
+              <button type="button" class="btn btn-outline-danger"><i class="fas fa-trash me-1"></i> Xóa</button>
+              <button type="button" class="btn btn-outline-info"><i class="fas fa-download me-1"></i> Export</button>
+            </div>
+          </div>
+          <div class="modal-footer d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-arrow-left me-1"></i> Đóng</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Gửi &amp; Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterItems(input) {
+      const val = input.value.toLowerCase();
+      const items = input.closest('.dropdown-menu').querySelectorAll('.dropdown-item');
+      items.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(val) ? 'block' : 'none';
+      });
+    }
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        const btn = this.closest('.dropdown').querySelector('.dropdown-toggle');
+        btn.innerHTML = this.innerHTML;
+      });
+    });
+
+    // ── Password Toggle ──
+    function togglePassword(btn) {
+      const input = btn.closest('.password-input-wrapper').querySelector('input');
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    }
+
+    // ── Multi-select Dropdown ──
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('.multi-select-dropdown .dropdown-panel.show').forEach(panel => {
+        if (!panel.closest('.multi-select-dropdown').contains(e.target)) {
+          panel.classList.remove('show');
+          panel.closest('.multi-select-dropdown').querySelector('.select-trigger').classList.remove('active');
+        }
+      });
+    });
+
+    function toggleMultiSelect(trigger) {
+      const panel = trigger.nextElementSibling;
+      const isShow = panel.classList.contains('show');
+      document.querySelectorAll('.multi-select-dropdown .dropdown-panel.show').forEach(p => p.classList.remove('show'));
+      document.querySelectorAll('.multi-select-dropdown .select-trigger.active').forEach(t => t.classList.remove('active'));
+      if (!isShow) {
+        panel.classList.add('show');
+        trigger.classList.add('active');
+      }
+    }
+
+    function toggleMultiOption(el) {
+      const chk = el.querySelector('input[type="checkbox"]');
+      chk.checked = !chk.checked;
+      el.classList.toggle('selected', chk.checked);
+      const dropdown = el.closest('.multi-select-dropdown');
+      const trigger = dropdown.querySelector('.select-trigger');
+      const label = el.querySelector('.check-label').textContent.trim();
+      const chip = trigger.querySelector(`.chip[data-value="${label}"]`);
+      if (chk.checked) {
+        if (!chip) {
+          const newChip = document.createElement('span');
+          newChip.className = 'chip';
+          newChip.setAttribute('data-value', label);
+          newChip.innerHTML = label + ' <i class="fas fa-times remove"></i>';
+          const ph = trigger.querySelector('.placeholder');
+          if (ph) ph.remove();
+          trigger.insertBefore(newChip, trigger.querySelector('.placeholder'));
+        }
+      } else {
+        if (chip) chip.remove();
+        if (!trigger.querySelector('.chip')) {
+          const ph = document.createElement('span');
+          ph.className = 'placeholder';
+          ph.textContent = 'Chọn quyền...';
+          trigger.prepend(ph);
+        }
+      }
+    }
+
+    function filterMultiOptions(input) {
+      const val = input.value.toLowerCase();
+      const items = input.closest('.dropdown-panel').querySelectorAll('.option-item');
+      items.forEach(item => {
+        const label = item.querySelector('.check-label').textContent.toLowerCase();
+        item.style.display = label.includes(val) ? 'flex' : 'none';
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      const removeBtn = e.target.closest('.chip .remove');
+      if (removeBtn) {
+        const chip = removeBtn.closest('.chip');
+        const val = chip.getAttribute('data-value') || chip.textContent.trim();
+        const dropdown = chip.closest('.multi-select-dropdown');
+        if (dropdown) {
+          const options = dropdown.querySelectorAll('.option-item');
+          options.forEach(opt => {
+            if (opt.querySelector('.check-label')?.textContent.trim() === val) {
+              const chk = opt.querySelector('input[type="checkbox"]');
+              chk.checked = false;
+              opt.classList.remove('selected');
+            }
+          });
+        }
+        chip.remove();
+        const trigger = chip.closest('.select-trigger');
+        if (trigger && !trigger.querySelector('.chip')) {
+          const ph = document.createElement('span');
+          ph.className = 'placeholder';
+          ph.textContent = 'Chọn quyền...';
+          trigger.prepend(ph);
+        }
+      }
+    });
+
+    // ── Segmented Control Toggle ──
+    document.addEventListener('click', function(e) {
+      const segOpt = e.target.closest('.seg-option');
+      if (segOpt) {
+        segOpt.closest('.segmented-control').querySelectorAll('.seg-option').forEach(o => o.classList.remove('active'));
+        segOpt.classList.add('active');
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ─── UI Element File Index ─── -->
+  <div class="container mt-5 mb-5" style="max-width:850px;">
+    <div class="section-divider"><span><i class="fas fa-folder-open text-danger me-1"></i> Thư mục UI Elements (10 files)</span></div>
+    <p class="text-muted mb-3 text-center" style="font-size:0.88rem;">
+      Mỗi UI element đã được tách thành file HTML riêng — click để xem trực tiếp
+    </p>
+    <div class="row g-2">
+      <div class="col-sm-6 col-md-4">
+        <a href="text-textarea.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-pen"></i></span>
+            <div><strong style="font-size:0.88rem;">Text &amp; Textarea</strong><br><small class="text-muted" style="font-size:0.75rem;">4 inputs + textarea</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="password-input.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-lock"></i></span>
+            <div><strong style="font-size:0.88rem;">Password Input</strong><br><small class="text-muted" style="font-size:0.75rem;">Eye toggle, 2 fields</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="toggle-radio-checkbox.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-toggle-on"></i></span>
+            <div><strong style="font-size:0.88rem;">Toggle, Radio &amp; Checkbox</strong><br><small class="text-muted" style="font-size:0.75rem;">3 toggle + 4 radio + 4 checkbox</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="segmented-control.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-th-large"></i></span>
+            <div><strong style="font-size:0.88rem;">Segmented Control</strong><br><small class="text-muted" style="font-size:0.75rem;">Horizontal, sm, vertical</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="select-searchable.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-list"></i></span>
+            <div><strong style="font-size:0.88rem;">Select &amp; Searchable</strong><br><small class="text-muted" style="font-size:0.75rem;">Dropdown + search filter</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="multi-select-chips.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-layer-group"></i></span>
+            <div><strong style="font-size:0.88rem;">Multi-select Chips</strong><br><small class="text-muted" style="font-size:0.75rem;">Checkboxes + chips + search</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="date-number-range.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-calendar-alt"></i></span>
+            <div><strong style="font-size:0.88rem;">Date, Number &amp; Range</strong><br><small class="text-muted" style="font-size:0.75rem;">Date pickers + number + slider</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="file-upload-tags.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-upload"></i></span>
+            <div><strong style="font-size:0.88rem;">File Upload &amp; Tags</strong><br><small class="text-muted" style="font-size:0.75rem;">Upload zone + tag input</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="tags-cloud.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-tags"></i></span>
+            <div><strong style="font-size:0.88rem;">Tags Cloud</strong><br><small class="text-muted" style="font-size:0.75rem;">Pill tags phẳng, icon + remove</small></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="action-buttons.html" class="file-card" style="display:block;padding:14px 18px;background:#fff;border:1px solid #dee2e6;border-radius:8px;text-decoration:none;color:#212529;transition:all 0.2s;" onmouseover="this.style.borderColor='#C41E3A';this.style.boxShadow='0 2px 8px rgba(196,30,58,0.08)'" onmouseout="this.style.borderColor='#dee2e6';this.style.boxShadow='none'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge rounded-circle" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(196,30,58,0.08);color:#C41E3A;font-size:0.9rem;flex-shrink:0;"><i class="fas fa-info-circle"></i></span>
+            <div><strong style="font-size:0.88rem;">Action Buttons</strong><br><small class="text-muted" style="font-size:0.75rem;">Primary, outline, crimson</small></div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <p class="text-center mt-3 mb-0">
+      <small class="text-muted">
+        <i class="fas fa-info-circle me-1"></i>
+        Tổng số: <strong>10 UI element files</strong> — Mỗi file là 1 trang HTML độc lập, có thể mở riêng trong browser.
+        <br>File gốc <strong>form-modal.html</strong> giữ nguyên làm template demo tổng hợp.
+      </small>
+    </p>
+  </div>
+
+</body>
+</html>

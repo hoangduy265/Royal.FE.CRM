@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>UI Element — Tags Cloud (Light Mode)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="royal-theme.css" />
+  <style>
+    .form-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--royal-text-muted); margin-bottom: 6px; }
+    .text-royal-crimson { color: var(--royal-crimson); }
+  </style>
+</head>
+
+<body>
+  <div class="container" style="max-width: 960px;">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+      <h1>Tags <span class="text-royal-crimson">Cloud</span></h1>
+      <p class="text-muted">
+        UI Element Template — Pill tags phẳng (không shadow), icon + label + nút xóa — Royal Light Mode.
+      </p>
+    </div>
+
+    <!-- ================================================================
+         DEMO 1: Tags without shadows (Reference)
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-tags me-1"></i> Demo 1 — Tags without shadows</p>
+      <p class="tags-cloud-section-title">Tags without shadows</p>
+
+      <div class="tags-cloud" id="demo-flat-tags">
+        <span class="tag-pill tag-pill--slate" data-tag="HTML">
+          <i class="fab fa-html5 tag-pill__icon"></i>
+          <span class="tag-pill__label">HTML</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa HTML"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gold" data-tag="Amazon pay">
+          <i class="fab fa-amazon-pay tag-pill__icon"></i>
+          <span class="tag-pill__label">Amazon pay</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Amazon pay"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--brown" data-tag="Code">
+          <i class="fas fa-code tag-pill__icon"></i>
+          <span class="tag-pill__label">Code</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Code"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--orange" data-tag="Cars">
+          <i class="fas fa-car tag-pill__icon"></i>
+          <span class="tag-pill__label">Cars</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Cars"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gradient-teal" data-tag="Windows">
+          <i class="fab fa-windows tag-pill__icon"></i>
+          <span class="tag-pill__label">Windows</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Windows"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--navy" data-tag="Apple">
+          <i class="fab fa-apple tag-pill__icon"></i>
+          <span class="tag-pill__label">Apple</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Apple"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gradient-peach" data-tag="Images">
+          <i class="fas fa-images tag-pill__icon"></i>
+          <span class="tag-pill__label">Images</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Images"><i class="fas fa-times"></i></button>
+        </span>
+        <!-- Row 2 — lặp mẫu như reference -->
+        <span class="tag-pill tag-pill--slate" data-tag="HTML-2">
+          <i class="fab fa-html5 tag-pill__icon"></i>
+          <span class="tag-pill__label">HTML</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa HTML"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gold" data-tag="Amazon pay-2">
+          <i class="fab fa-amazon-pay tag-pill__icon"></i>
+          <span class="tag-pill__label">Amazon pay</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Amazon pay"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--brown" data-tag="Code-2">
+          <i class="fas fa-code tag-pill__icon"></i>
+          <span class="tag-pill__label">Code</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Code"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--orange" data-tag="Cars-2">
+          <i class="fas fa-car tag-pill__icon"></i>
+          <span class="tag-pill__label">Cars</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Cars"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gradient-teal" data-tag="Windows-2">
+          <i class="fab fa-windows tag-pill__icon"></i>
+          <span class="tag-pill__label">Windows</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Windows"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--navy" data-tag="Apple-2">
+          <i class="fab fa-apple tag-pill__icon"></i>
+          <span class="tag-pill__label">Apple</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Apple"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gradient-peach" data-tag="Images-2">
+          <i class="fas fa-images tag-pill__icon"></i>
+          <span class="tag-pill__label">Images</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa Images"><i class="fas fa-times"></i></button>
+        </span>
+      </div>
+
+      <small class="text-muted d-block mt-3">
+        <i class="fas fa-info-circle me-1"></i>
+        Pill phẳng, không box-shadow — icon trái, label giữa, nút × mờ bên phải.
+      </small>
+    </div>
+
+    <!-- ================================================================
+         DEMO 2: Royal brand variants
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-crown me-1"></i> Demo 2 — Royal brand &amp; status colors</p>
+
+      <div class="tags-cloud mb-3">
+        <span class="tag-pill tag-pill--crimson">
+          <i class="fas fa-star tag-pill__icon"></i>
+          <span class="tag-pill__label">Royal CRM</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gradient-crimson">
+          <i class="fas fa-bolt tag-pill__icon"></i>
+          <span class="tag-pill__label">Urgent</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--success">
+          <i class="fas fa-check-circle tag-pill__icon"></i>
+          <span class="tag-pill__label">Đã duyệt</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--info">
+          <i class="fas fa-info-circle tag-pill__icon"></i>
+          <span class="tag-pill__label">Đang xử lý</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--orange">
+          <i class="fas fa-clock tag-pill__icon"></i>
+          <span class="tag-pill__label">Chờ duyệt</span>
+          <button type="button" class="tag-pill__remove" aria-label="Xóa"><i class="fas fa-times"></i></button>
+        </span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         DEMO 3: Size variants
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-text-height me-1"></i> Demo 3 — Kích thước (Sm / Md / Lg)</p>
+
+      <label class="form-label">Small</label>
+      <div class="tags-cloud mb-3">
+        <span class="tag-pill tag-pill--sm tag-pill--slate">
+          <i class="fab fa-html5 tag-pill__icon"></i>
+          <span class="tag-pill__label">HTML</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--sm tag-pill--gold">
+          <i class="fab fa-amazon-pay tag-pill__icon"></i>
+          <span class="tag-pill__label">Amazon pay</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--sm tag-pill--gradient-teal">
+          <i class="fab fa-windows tag-pill__icon"></i>
+          <span class="tag-pill__label">Windows</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+      </div>
+
+      <label class="form-label">Medium (mặc định)</label>
+      <div class="tags-cloud mb-3">
+        <span class="tag-pill tag-pill--brown">
+          <i class="fas fa-code tag-pill__icon"></i>
+          <span class="tag-pill__label">Code</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--orange">
+          <i class="fas fa-car tag-pill__icon"></i>
+          <span class="tag-pill__label">Cars</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+      </div>
+
+      <label class="form-label">Large</label>
+      <div class="tags-cloud">
+        <span class="tag-pill tag-pill--lg tag-pill--navy">
+          <i class="fab fa-apple tag-pill__icon"></i>
+          <span class="tag-pill__label">Apple</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--lg tag-pill--gradient-peach">
+          <i class="fas fa-images tag-pill__icon"></i>
+          <span class="tag-pill__label">Images</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         DEMO 4: Read-only (không nút xóa)
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-eye me-1"></i> Demo 4 — Read-only (hiển thị, không xóa)</p>
+
+      <div class="tags-cloud">
+        <span class="tag-pill tag-pill--readonly tag-pill--slate">
+          <i class="fas fa-building tag-pill__icon"></i>
+          <span class="tag-pill__label">Phòng IT</span>
+        </span>
+        <span class="tag-pill tag-pill--readonly tag-pill--crimson">
+          <i class="fas fa-user-shield tag-pill__icon"></i>
+          <span class="tag-pill__label">Admin</span>
+        </span>
+        <span class="tag-pill tag-pill--readonly tag-pill--gradient-teal">
+          <i class="fas fa-globe tag-pill__icon"></i>
+          <span class="tag-pill__label">Portal</span>
+        </span>
+        <span class="tag-pill tag-pill--readonly tag-pill--gold">
+          <i class="fas fa-certificate tag-pill__icon"></i>
+          <span class="tag-pill__label">Premium</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         DEMO 5: Interactive — thêm tag từ input
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-plus-circle me-1"></i> Demo 5 — Interactive (thêm / xóa tag)</p>
+
+      <label class="form-label">Thêm tag mới</label>
+      <div class="input-group mb-3" style="max-width: 420px;">
+        <input type="text" class="form-control" id="newTagInput" placeholder="Nhập tên tag và Enter..." />
+        <button class="btn btn-primary" type="button" id="addTagBtn"><i class="fas fa-plus me-1"></i> Thêm</button>
+      </div>
+
+      <div class="tags-cloud" id="interactive-tags">
+        <span class="tag-pill tag-pill--crimson" data-tag="Frontend">
+          <i class="fas fa-laptop-code tag-pill__icon"></i>
+          <span class="tag-pill__label">Frontend</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--navy" data-tag="Backend">
+          <i class="fas fa-server tag-pill__icon"></i>
+          <span class="tag-pill__label">Backend</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+        <span class="tag-pill tag-pill--gradient-teal" data-tag="DevOps">
+          <i class="fas fa-cogs tag-pill__icon"></i>
+          <span class="tag-pill__label">DevOps</span>
+          <button type="button" class="tag-pill__remove"><i class="fas fa-times"></i></button>
+        </span>
+      </div>
+      <small class="text-muted d-block mt-2">Nhấn × để xóa tag hoặc gõ tên mới + Enter để thêm.</small>
+    </div>
+
+    <!-- ================================================================
+         CODE REFERENCE
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-code me-1"></i> Cấu trúc HTML chuẩn</p>
+      <div class="code-block" style="background: var(--royal-bg-tooltip); color: #e6edf3; padding: 16px; border-radius: var(--royal-radius-sm); font-size: 0.82rem; overflow-x: auto;">
+<pre style="margin:0;"><code>&lt;div class="tags-cloud"&gt;
+  &lt;span class="tag-pill tag-pill--slate"&gt;
+    &lt;i class="fab fa-html5 tag-pill__icon"&gt;&lt;/i&gt;
+    &lt;span class="tag-pill__label"&gt;HTML&lt;/span&gt;
+    &lt;button type="button" class="tag-pill__remove" aria-label="Xóa"&gt;
+      &lt;i class="fas fa-times"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <div class="mt-3">
+        <small class="text-muted">
+          <strong>Color modifiers:</strong>
+          <code>--slate</code> · <code>--gold</code> · <code>--brown</code> · <code>--orange</code> ·
+          <code>--navy</code> · <code>--crimson</code> · <code>--success</code> · <code>--info</code> ·
+          <code>--gradient-teal</code> · <code>--gradient-peach</code> · <code>--gradient-crimson</code> ·
+          <code>--readonly</code>
+        </small>
+      </div>
+    </div>
+
+    <div class="text-center mb-5">
+      <a href="form-modal.html" class="btn btn-sm btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Về Form Modal
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const COLOR_CYCLE = [
+      'tag-pill--slate', 'tag-pill--gold', 'tag-pill--brown', 'tag-pill--orange',
+      'tag-pill--gradient-teal', 'tag-pill--navy', 'tag-pill--gradient-peach', 'tag-pill--crimson'
+    ];
+    let colorIndex = 0;
+
+    function removeTagPill(btn) {
+      const pill = btn.closest('.tag-pill');
+      if (pill) {
+        pill.style.transform = 'scale(0.85)';
+        pill.style.opacity = '0';
+        setTimeout(() => pill.remove(), 150);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('.tag-pill__remove');
+      if (removeBtn) {
+        e.preventDefault();
+        removeTagPill(removeBtn);
+      }
+    });
+
+    function addInteractiveTag(label) {
+      const trimmed = label.trim();
+      if (!trimmed) return;
+
+      const container = document.getElementById('interactive-tags');
+      const exists = [...container.querySelectorAll('.tag-pill__label')].some(el => el.textContent === trimmed);
+      if (exists) return;
+
+      const colorClass = COLOR_CYCLE[colorIndex % COLOR_CYCLE.length];
+      colorIndex++;
+
+      const pill = document.createElement('span');
+      pill.className = `tag-pill ${colorClass}`;
+      pill.setAttribute('data-tag', trimmed);
+      pill.innerHTML = `
+        <i class="fas fa-tag tag-pill__icon"></i>
+        <span class="tag-pill__label">${trimmed}</span>
+        <button type="button" class="tag-pill__remove" aria-label="Xóa ${trimmed}"><i class="fas fa-times"></i></button>
+      `;
+      pill.style.opacity = '0';
+      pill.style.transform = 'scale(0.85)';
+      container.appendChild(pill);
+      requestAnimationFrame(() => {
+        pill.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        pill.style.opacity = '1';
+        pill.style.transform = 'scale(1)';
+      });
+    }
+
+    const newTagInput = document.getElementById('newTagInput');
+    const addTagBtn = document.getElementById('addTagBtn');
+
+    addTagBtn.addEventListener('click', () => {
+      addInteractiveTag(newTagInput.value);
+      newTagInput.value = '';
+      newTagInput.focus();
+    });
+
+    newTagInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addInteractiveTag(newTagInput.value);
+        newTagInput.value = '';
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

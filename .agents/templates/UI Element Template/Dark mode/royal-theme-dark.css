@@ -1,0 +1,364 @@
+/* ============================================================================
+ * ROYAL ADMIN DESIGN SYSTEM — DARK MODE THEME & MOCKUP STYLESHEET
+ * Synced 1:1 with:
+ *   - shared/design-system/royal-tokens.css
+ *   - Admin/src/styles/_tokens.scss & _dark-mode.scss
+ * Standalone usage in templates: include after ../Light mode/royal-theme.css
+ * ============================================================================ */
+
+:root[data-theme="dark"],
+body.dark-mode {
+  color-scheme: dark;
+
+  /* 1. Brand Palette (Contrast-tuned for Dark Surfaces) */
+  --royal-primary:          #E11D48;
+  --royal-primary-rgb:      225, 29, 72;
+  --royal-primary-dark:     #9F1239;
+  --royal-primary-hover:    #F43F5E;
+  --royal-primary-tint:     #FB7185;
+  --royal-primary-light:    rgba(225, 29, 72, 0.16);
+  --royal-primary-lighter:  rgba(225, 29, 72, 0.08);
+  --royal-crimson:          #E11D48;
+  --royal-crimson-hover:    #F43F5E;
+  --royal-crimson-light:    rgba(225, 29, 72, 0.14);
+  --royal-crimson-lighter:  rgba(225, 29, 72, 0.08);
+  --royal-crimson-bg:       rgba(225, 29, 72, 0.16);
+  --royal-gold:             #F5D142;
+  --royal-gold-dark:        #D97706;
+
+  /* 2. Surfaces & Borders */
+  --royal-bg-page:          #0B1120;
+  --royal-bg-body:          #0F172A;
+  --royal-bg-card:          #182235;
+  --royal-bg-subtle:        #1E293B;
+  --royal-bg-hover:         #243247;
+  --royal-bg-input:         #111827;
+  --royal-bg-header:        #162032;
+  --royal-bg-footer:        #141D2E;
+  --royal-bg-stripe:        rgba(255, 255, 255, 0.025);
+  --royal-bg-row-hover:     rgba(148, 163, 184, 0.09);
+  --royal-bg-table-header:  #1E293B;
+  --royal-bg-tag:           rgba(225, 29, 72, 0.18);
+  --royal-bg-upload:        #141D2E;
+  --royal-bg-tooltip:       #020617;
+
+  --royal-border:           #2D3B4E;
+  --royal-border-strong:    #3E4F66;
+  --royal-border-input:     #3E4F66;
+  --royal-border-focus:     rgba(225, 29, 72, 0.40);
+  --royal-border-focus-thick: rgba(225, 29, 72, 0.55);
+
+  /* 3. Text */
+  --royal-text-title:       #F8FAFC;
+  --royal-text-body:        #E2E8F0;
+  --royal-text-heading:     #F8FAFC;
+  --royal-text-label:       #CBD5E1;
+  --royal-text:             #E2E8F0;
+  --royal-text-secondary:   #94A3B8;
+  --royal-text-muted:       #94A3B8;
+  --royal-text-placeholder: #64748B;
+
+  /* 4. Semantic Status */
+  --royal-success:          #34D399;
+  --royal-success-bg:       rgba(16, 185, 129, 0.15);
+  --royal-success-border:   rgba(52, 211, 153, 0.35);
+  --royal-warning:          #FBBF24;
+  --royal-warning-dark:     #FCD34D;
+  --royal-warning-bg:       rgba(245, 158, 11, 0.15);
+  --royal-warning-border:   rgba(251, 191, 36, 0.35);
+  --royal-danger:           #F87171;
+  --royal-danger-bg:        rgba(239, 68, 68, 0.16);
+  --royal-danger-border:    rgba(248, 113, 113, 0.35);
+  --royal-info:             #38BDF8;
+  --royal-info-bg:          rgba(14, 165, 233, 0.15);
+  --royal-info-border:      rgba(56, 189, 248, 0.35);
+
+  /* 5. Shadows */
+  --royal-shadow-sm:        0 2px 6px rgba(0, 0, 0, 0.28);
+  --royal-shadow-md:        0 4px 14px rgba(0, 0, 0, 0.36);
+  --royal-shadow-lg:        0 12px 32px rgba(0, 0, 0, 0.50);
+  --royal-shadow-card:      0 4px 14px rgba(0, 0, 0, 0.30);
+  --royal-shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+/* Dark Mode Global Overrides */
+:root[data-theme="dark"] body,
+body.dark-mode {
+  background-color: var(--royal-bg-page);
+  color: var(--royal-text-body);
+}
+
+:root[data-theme="dark"] .card-royal,
+:root[data-theme="dark"] .card {
+  background-color: var(--royal-bg-card);
+  border-color: var(--royal-border);
+  color: var(--royal-text-body);
+}
+
+:root[data-theme="dark"] .card-royal.card-outline-crimson {
+  border-top: 3px solid var(--royal-primary);
+}
+
+:root[data-theme="dark"] .card-royal > .card-header,
+:root[data-theme="dark"] .card-header-royal {
+  background-color: var(--royal-bg-header);
+  border-bottom: 1px solid var(--royal-border);
+  color: var(--royal-text-title);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+:root[data-theme="dark"] .card-royal > .card-footer {
+  background-color: var(--royal-bg-footer);
+  border-top-color: var(--royal-border);
+  color: var(--royal-text-secondary);
+}
+
+/* Unified Surface Trigger Button (Hover-Safe Light & Dark) */
+.btn-royal-surface {
+  --bs-btn-color: var(--royal-text-title, #1e293b);
+  --bs-btn-bg: var(--royal-bg-card, #ffffff);
+  --bs-btn-border-color: var(--royal-border-input, #cbd5e1);
+  --bs-btn-hover-color: var(--royal-text-title, #0f172a);
+  --bs-btn-hover-bg: var(--royal-bg-hover, #f1f5f9);
+  --bs-btn-hover-border-color: var(--royal-border-strong, #94a3b8);
+  background-color: var(--royal-bg-card, #ffffff);
+  color: var(--royal-text-title, #1e293b);
+  border: 1px solid var(--royal-border-input, #cbd5e1);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-royal-surface:hover:not(:disabled),
+.btn-royal-surface:focus-visible:not(:disabled),
+.btn-royal-surface[aria-expanded="true"] {
+  background-color: var(--royal-bg-hover, #f1f5f9);
+  color: var(--royal-text-title, #0f172a);
+  border-color: var(--royal-border-strong, #94a3b8);
+}
+
+:root[data-theme="dark"] .btn-royal-surface {
+  background-color: var(--royal-bg-card);
+  color: var(--royal-text-title);
+  border-color: var(--royal-border-input);
+}
+
+:root[data-theme="dark"] .btn-royal-surface:hover:not(:disabled),
+:root[data-theme="dark"] .btn-royal-surface[aria-expanded="true"] {
+  background-color: var(--royal-bg-hover);
+  color: var(--royal-text-title);
+  border-color: var(--royal-border-strong);
+}
+
+/* Forms, Tables, Dropdowns, Modals in Dark Mode */
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] .form-select,
+:root[data-theme="dark"] .input-group-text {
+  background-color: var(--royal-bg-input);
+  border-color: var(--royal-border-input);
+  color: var(--royal-text-title);
+}
+
+:root[data-theme="dark"] .form-control::placeholder {
+  color: var(--royal-text-placeholder);
+}
+
+:root[data-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--royal-text-body);
+  --bs-table-border-color: var(--royal-border);
+  --bs-table-hover-bg: var(--royal-bg-row-hover);
+  --bs-table-hover-color: var(--royal-text-title);
+  color: var(--royal-text-body);
+}
+
+:root[data-theme="dark"] .table thead th {
+  background-color: var(--royal-bg-table-header);
+  color: var(--royal-text-label);
+  border-bottom-color: var(--royal-border-strong);
+}
+
+:root[data-theme="dark"] .table-hover > tbody > tr:hover > * {
+  background-color: var(--royal-bg-row-hover) !important;
+  color: var(--royal-text-title) !important;
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.14), inset 0 -1px 0 rgba(148, 163, 184, 0.14);
+}
+
+/* Quiet Ghost Row Actions (60-30-10: Neutral at rest, Semantic on hover) */
+.btn-action {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: 1px solid var(--royal-border, #cbd5e1);
+  background: transparent;
+  color: var(--royal-text-secondary, #64748b);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-action:hover,
+.btn-action.edit:hover {
+  background: var(--royal-info-bg, rgba(2, 132, 199, 0.12));
+  border-color: var(--royal-info-border, rgba(56, 189, 248, 0.4));
+  color: var(--royal-info, #38BDF8);
+}
+
+.btn-action.copy:hover {
+  background: var(--royal-bg-hover, #243247);
+  border-color: var(--royal-border-strong, #3E4F66);
+  color: var(--royal-text-title, #F8FAFC);
+}
+
+.btn-action.danger:hover {
+  background: var(--royal-danger-bg, rgba(239, 68, 68, 0.16));
+  border-color: var(--royal-danger-border, rgba(248, 113, 113, 0.4));
+  color: var(--royal-danger, #F87171);
+}
+
+/* Neutral WBS Pill & Manager Role Badge (replaces red overload) */
+.btn-wbs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--royal-border-strong, #3E4F66);
+  background: var(--royal-bg-subtle, #1E293B);
+  color: var(--royal-text-label, #CBD5E1);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-wbs-pill:hover,
+.btn-wbs-pill.active {
+  background: var(--royal-info-bg, rgba(14, 165, 233, 0.16));
+  border-color: var(--royal-info-border, rgba(56, 189, 248, 0.45));
+  color: var(--royal-info, #38BDF8);
+}
+
+.badge-role-manager {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--royal-warning-bg, rgba(245, 158, 11, 0.14));
+  border: 1px solid var(--royal-warning-border, rgba(251, 191, 36, 0.35));
+  color: var(--royal-warning, #FBBF24);
+}
+
+:root[data-theme="dark"] .dropdown-menu,
+:root[data-theme="dark"] .select-dropdown {
+  background-color: var(--royal-bg-card);
+  border-color: var(--royal-border);
+  color: var(--royal-text-body);
+  box-shadow: var(--royal-shadow-lg);
+}
+
+:root[data-theme="dark"] .dropdown-item {
+  color: var(--royal-text-body);
+}
+
+:root[data-theme="dark"] .dropdown-item:hover,
+:root[data-theme="dark"] .dropdown-item:focus {
+  background-color: var(--royal-bg-hover);
+  color: var(--royal-text-title);
+}
+
+:root[data-theme="dark"] .dropdown-item.active {
+  background-color: var(--royal-crimson-bg);
+  color: var(--royal-primary);
+}
+
+:root[data-theme="dark"] .custom-search-select .select-trigger {
+  background-color: var(--royal-bg-input);
+  border-color: var(--royal-border-input);
+  color: var(--royal-text-title);
+}
+
+:root[data-theme="dark"] .modal-content {
+  background-color: var(--royal-bg-card);
+  border-color: var(--royal-border);
+  color: var(--royal-text-body);
+}
+
+:root[data-theme="dark"] .modal-header,
+:root[data-theme="dark"] .modal-footer {
+  background-color: var(--royal-bg-header);
+  border-color: var(--royal-border);
+  color: var(--royal-text-title);
+}
+
+:root[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+:root[data-theme="dark"] .text-muted {
+  color: var(--royal-text-muted) !important;
+}
+
+:root[data-theme="dark"] .text-dark {
+  color: var(--royal-text-title) !important;
+}
+
+:root[data-theme="dark"] .bg-light {
+  background-color: var(--royal-bg-subtle) !important;
+  color: var(--royal-text-body);
+}
+
+:root[data-theme="dark"] .border {
+  border-color: var(--royal-border) !important;
+}
+
+/* Segmented Control & Tabs Dark */
+:root[data-theme="dark"] .segmented-control {
+  background-color: var(--royal-bg-input);
+  border-color: var(--royal-border);
+}
+
+:root[data-theme="dark"] .segmented-control .seg-option {
+  color: var(--royal-text-secondary);
+}
+
+:root[data-theme="dark"] .segmented-control .seg-option.active {
+  background-color: var(--royal-bg-card);
+  color: var(--royal-primary);
+  box-shadow: var(--royal-shadow-sm);
+}
+
+:root[data-theme="dark"] .nav-tabs {
+  border-bottom-color: var(--royal-border);
+}
+
+:root[data-theme="dark"] .nav-tabs .nav-link {
+  color: var(--royal-text-secondary);
+}
+
+:root[data-theme="dark"] .nav-tabs .nav-link.active {
+  background-color: var(--royal-bg-card);
+  border-color: var(--royal-border) var(--royal-border) var(--royal-bg-card);
+  color: var(--royal-text-title);
+}
+
+/* Print Sheet Guard: Always white paper + dark ink even inside Dark Mode */
+.royal-print-sheet {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.royal-print-sheet * {
+  color: inherit;
+}

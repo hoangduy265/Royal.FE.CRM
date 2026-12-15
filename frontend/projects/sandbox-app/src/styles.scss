@@ -1,0 +1,5 @@
+/* Sandbox local wrapper styles (business styles must use @royal/admin-sdk tokens) */
+body {
+  margin: 0;
+  font-family: var(--royal-font-sans, 'Inter', system-ui, -apple-system, sans-serif);
+}

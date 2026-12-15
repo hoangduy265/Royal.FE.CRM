@@ -1,0 +1,27 @@
+{
+  "name": "@royal/feature-crm",
+  "version": "1.0.0",
+  "description": "Compiled Royal CRM Feature Library for Royal Admin Host (/crm)",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./esm2022/public-api.js",
+  "module": "./esm2022/public-api.js",
+  "typings": "./esm2022/public-api.d.ts",
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    ".": {
+      "types": "./esm2022/public-api.d.ts",
+      "default": "./esm2022/public-api.js"
+    }
+  },
+  "peerDependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "@royal/admin-sdk": "^1.0.0",
+    "rxjs": "~7.8.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "royal-crm-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve sandbox-app --port 4310",
+    "lint:ui": "node scripts/check-crm-ui-compliance.mjs",
+    "build:lib": "node scripts/build-feature-lib.mjs",
+    "build:sandbox": "ng build sandbox-app"
+  },
+  "dependencies": {
+    "@angular/animations": "^20.2.4",
+    "@angular/common": "^20.2.4",
+    "@angular/compiler": "^20.2.4",
+    "@angular/core": "^20.2.4",
+    "@angular/forms": "^20.2.4",
+    "@angular/platform-browser": "^20.2.4",
+    "@angular/router": "^20.2.4",
+    "@royal/admin-sdk": "file:../sdk/fe/royal-admin-sdk-1.0.0.tgz",
+    "bootstrap": "^5.3.8",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.2.2",
+    "@angular/cli": "^20.2.2",
+    "@angular/compiler-cli": "^20.2.4",
+    "typescript": "~5.8.0"
+  }
+}

@@ -1,0 +1,26 @@
+# Secrets & Environment (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+
+# One-time DBA/Team Lead provisioning scripts (NEVER COMMIT)
+*_ADMIN_ONLY_*.sql
+
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# Node / Angular build artifacts
+node_modules/
+.angular/
+frontend/dist/
+dist-deliverables/
+*.log
+npm-debug.log*
+yarn-error.log*

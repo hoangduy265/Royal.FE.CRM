@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>UI Element — Searchable Dropdown Select (Light Mode)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="royal-theme.css" />
+  <style>
+    .form-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--royal-text-muted); margin-bottom: 6px; }
+  </style>
+</head>
+
+<body>
+  <div class="container" style="max-width: 900px;">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+      <h1>Searchable Dropdown <span class="text-royal-crimson">Select</span></h1>
+      <p class="text-muted">
+        UI Element Template — Dropdown menu hỗ trợ tìm kiếm trực quan cho Royal Light Mode.
+      </p>
+    </div>
+
+    <!-- ================================================================
+         DEMO 1: Basic — No Search
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-cube me-1"></i> Demo 1 — Basic (không có search)</p>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label class="form-label">Trạng thái</label>
+          <div class="custom-search-select" id="demo-basic">
+            <div class="select-trigger" onclick="toggleDropdown('demo-basic')">-- Tất cả --</div>
+            <div class="select-dropdown">
+              <div class="dropdown-item active" onclick="selectItem('demo-basic', this, '-- Tất cả --')">-- Tất cả --</div>
+              <div class="dropdown-item" onclick="selectItem('demo-basic', this, 'Hoạt động')">
+                <i class="fas fa-circle text-success me-2" style="font-size:8px"></i> Hoạt động
+              </div>
+              <div class="dropdown-item" onclick="selectItem('demo-basic', this, 'Đã khóa')">
+                <i class="fas fa-circle text-danger me-2" style="font-size:8px"></i> Đã khóa
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phân loại ca</label>
+          <div class="custom-search-select" id="demo-basic2">
+            <div class="select-trigger" onclick="toggleDropdown('demo-basic2')">-- Tất cả --</div>
+            <div class="select-dropdown">
+              <div class="dropdown-item active" onclick="selectItem('demo-basic2', this, '-- Tất cả --')">-- Tất cả --</div>
+              <div class="dropdown-item" onclick="selectItem('demo-basic2', this, 'Ca sáng')">Ca sáng</div>
+              <div class="dropdown-item" onclick="selectItem('demo-basic2', this, 'Ca chiều')">Ca chiều</div>
+              <div class="dropdown-item" onclick="selectItem('demo-basic2', this, 'Ca tối')">Ca tối</div>
+              <div class="dropdown-item" onclick="selectItem('demo-basic2', this, 'Ca đêm')">Ca đêm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         DEMO 2: With Search
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-search me-1"></i> Demo 2 — Có Search (dùng cho danh sách ≥ 10 items)</p>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label class="form-label">Công ty đối tác</label>
+          <div class="custom-search-select" id="demo-search">
+            <div class="select-trigger" onclick="toggleDropdown('demo-search')">-- Tất cả công ty --</div>
+            <div class="select-dropdown">
+              <!-- Search input -->
+              <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Tìm kiếm công ty..." oninput="filterItems('demo-search', this.value)" />
+              </div>
+              <!-- Options -->
+              <div class="dropdown-item active" data-search="tất cả" onclick="selectItem('demo-search', this, '-- Tất cả công ty --')">-- Tất cả công ty --</div>
+              <div class="dropdown-item" data-search="royal group holdings" onclick="selectItem('demo-search', this, 'Royal Group Holdings')">
+                Royal Group Holdings
+                <div class="item-desc">Công ty mẹ - RGH</div>
+              </div>
+              <div class="dropdown-item" data-search="royal tech solutions" onclick="selectItem('demo-search', this, 'Royal Tech Solutions')">
+                Royal Tech Solutions
+                <div class="item-desc">Công nghệ - RTS</div>
+              </div>
+              <div class="dropdown-item" data-search="royal media entertainment" onclick="selectItem('demo-search', this, 'Royal Media & Entertainment')">
+                Royal Media &amp; Entertainment
+                <div class="item-desc">Truyền thông - RME</div>
+              </div>
+              <div class="dropdown-item" data-search="royal logistics vn" onclick="selectItem('demo-search', this, 'Royal Logistics VN')">
+                Royal Logistics VN
+                <div class="item-desc">Vận chuyển - RLV</div>
+              </div>
+              <div class="dropdown-item" data-search="royal healthcare group" onclick="selectItem('demo-search', this, 'Royal Healthcare Group')">
+                Royal Healthcare Group
+                <div class="item-desc">Y tế - RHG</div>
+              </div>
+              <!-- No results message -->
+              <div class="no-results" style="display:none;">
+                <i class="fas fa-search me-1"></i> Không tìm thấy kết quả
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phòng ban</label>
+          <div class="custom-search-select" id="demo-search2">
+            <div class="select-trigger" onclick="toggleDropdown('demo-search2')">-- Chọn phòng ban --</div>
+            <div class="select-dropdown">
+              <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Tìm phòng ban..." oninput="filterItems('demo-search2', this.value)" />
+              </div>
+              <div class="dropdown-item" data-search="phòng giám đốc" onclick="selectItem('demo-search2', this, 'Phòng Giám đốc')">Phòng Giám đốc</div>
+              <div class="dropdown-item" data-search="phòng nhân sự" onclick="selectItem('demo-search2', this, 'Phòng Nhân sự')">Phòng Nhân sự</div>
+              <div class="dropdown-item" data-search="phòng kế toán" onclick="selectItem('demo-search2', this, 'Phòng Kế toán')">Phòng Kế toán</div>
+              <div class="dropdown-item" data-search="phòng kinh doanh" onclick="selectItem('demo-search2', this, 'Phòng Kinh doanh')">Phòng Kinh doanh</div>
+              <div class="dropdown-item" data-search="phòng kỹ thuật" onclick="selectItem('demo-search2', this, 'Phòng Kỹ thuật')">Phòng Kỹ thuật</div>
+              <div class="no-results" style="display:none;">
+                <i class="fas fa-search me-1"></i> Không tìm thấy kết quả
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         DEMO 3: Selected Badge Variant
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-tags me-1"></i> Demo 3 — Phong cách đính kèm Badge (Selected Badge)</p>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label class="form-label">Chức vụ lựa chọn</label>
+          <div class="custom-search-select" id="demo-badge-select">
+            <div class="select-trigger" onclick="toggleDropdown('demo-badge-select')">-- Chọn chức vụ --</div>
+            <div class="select-dropdown">
+              <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Tìm chức vụ..." oninput="filterItems('demo-badge-select', this.value)" />
+              </div>
+              <div class="dropdown-item" data-search="giám đốc" onclick="selectBadgeItem('demo-badge-select', this, 'Giám đốc')">Giám đốc</div>
+              <div class="dropdown-item" data-search="trưởng phòng" onclick="selectBadgeItem('demo-badge-select', this, 'Trưởng phòng')">Trưởng phòng</div>
+              <div class="dropdown-item" data-search="trưởng nhóm" onclick="selectBadgeItem('demo-badge-select', this, 'Trưởng nhóm')">Trưởng nhóm</div>
+              <div class="dropdown-item" data-search="nhân viên" onclick="selectBadgeItem('demo-badge-select', this, 'Nhân viên')">Nhân viên</div>
+            </div>
+          </div>
+          <!-- Selected Badges Container -->
+          <div id="badge-container" class="d-flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         ANGULAR REFERENCE — RoyalSearchSelectComponent (Zero Raw &lt;select&gt;)
+         ================================================================ -->
+    <div class="demo-card">
+      <p class="section-title"><i class="fas fa-code me-1"></i> Angular Code Reference (&#64;shared/components/royal-select)</p>
+      <div class="code-block">
+        <span class="cmt">// Static short list (2-5 items) &amp; Dynamic searchable list (Reactive/ngModel)</span><br/>
+        <span class="tag">&lt;app-royal-search-select</span><br/>
+        &nbsp;&nbsp;<span class="attr">formControlName</span>=<span class="val">"companyId"</span><br/>
+        &nbsp;&nbsp;[<span class="attr">options</span>]=<span class="val">"companySelectOptions()"</span><br/>
+        &nbsp;&nbsp;[<span class="attr">searchable</span>]=<span class="val">"true"</span><br/>
+        &nbsp;&nbsp;[<span class="attr">compact</span>]=<span class="val">"true"</span><br/>
+        &nbsp;&nbsp;[<span class="attr">emptyValue</span>]=<span class="val">"null"</span><br/>
+        &nbsp;&nbsp;<span class="attr">placeholder</span>=<span class="val">"-- Tất cả công ty --"</span><span class="tag">&gt;</span><br/>
+        <span class="tag">&lt;/app-royal-search-select&gt;</span>
+      </div>
+    </div>
+
+    <button type="button" class="template-theme-toggle" onclick="toggleTemplateTheme()">
+      <i class="fas fa-circle-half-stroke"></i> Light / Dark Preview
+    </button>
+
+  </div>
+
+  <!-- ====================================================================
+       JAVASCRIPT — Dropdown Logic
+       ==================================================================== -->
+  <script>
+    function toggleDropdown(id) {
+      const wrap = document.getElementById(id);
+      const trigger = wrap.querySelector('.select-trigger');
+      const dropdown = wrap.querySelector('.select-dropdown');
+
+      // Close other dropdowns
+      document.querySelectorAll('.custom-search-select').forEach(el => {
+        if (el.id !== id) {
+          el.querySelector('.select-trigger').classList.remove('active');
+          el.querySelector('.select-dropdown').classList.remove('show');
+        }
+      });
+
+      trigger.classList.toggle('active');
+      dropdown.classList.toggle('show');
+
+      if (dropdown.classList.contains('show')) {
+        const input = dropdown.querySelector('.search-input-wrapper input');
+        if (input) setTimeout(() => input.focus(), 100);
+      }
+    }
+
+    function selectItem(id, el, label) {
+      const wrap = document.getElementById(id);
+      const trigger = wrap.querySelector('.select-trigger');
+      const dropdown = wrap.querySelector('.select-dropdown');
+
+      dropdown.querySelectorAll('.dropdown-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+
+      trigger.textContent = label;
+      trigger.classList.remove('active');
+      dropdown.classList.remove('show');
+
+      // Reset search input
+      const input = dropdown.querySelector('.search-input-wrapper input');
+      if (input) {
+        input.value = '';
+        filterItems(id, '');
+      }
+    }
+
+    function selectBadgeItem(id, el, label) {
+      const wrap = document.getElementById(id);
+      const dropdown = wrap.querySelector('.select-dropdown');
+      const container = document.getElementById('badge-container');
+
+      // Check if already selected
+      const existing = container.querySelector(`[data-badge="${label}"]`);
+      if (!existing) {
+        const badge = document.createElement('span');
+        badge.className = 'selected-badge';
+        badge.setAttribute('data-badge', label);
+        badge.innerHTML = `${label} <i class="fas fa-times remove-btn" onclick="removeBadge('${label}')"></i>`;
+        container.appendChild(badge);
+      }
+
+      wrap.querySelector('.select-trigger').classList.remove('active');
+      dropdown.classList.remove('show');
+    }
+
+    function removeBadge(label) {
+      const container = document.getElementById('badge-container');
+      const badge = container.querySelector(`[data-badge="${label}"]`);
+      if (badge) badge.remove();
+    }
+
+    function filterItems(id, query) {
+      const wrap = document.getElementById(id);
+      const items = wrap.querySelectorAll('.dropdown-item');
+      const noResults = wrap.querySelector('.no-results');
+      const q = query.toLowerCase().trim();
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const text = item.getAttribute('data-search') || item.textContent.toLowerCase();
+        if (q === '' || text.includes(q)) {
+          item.style.display = '';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (noResults) {
+        noResults.style.display = visibleCount === 0 ? '' : 'none';
+      }
+    }
+
+    function toggleTemplateTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.body.classList.toggle('dark-mode', !isDark);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-search-select')) {
+        document.querySelectorAll('.custom-search-select').forEach(wrap => {
+          wrap.querySelector('.select-trigger').classList.remove('active');
+          wrap.querySelector('.select-dropdown').classList.remove('show');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

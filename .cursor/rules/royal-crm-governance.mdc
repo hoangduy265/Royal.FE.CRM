@@ -1,0 +1,15 @@
+---
+description: Mandatory Royal.FE.CRM Architecture, SQL Schema [crm], and Angular 20 Royal UI/UX Governance
+globs: "**/*"
+alwaysApply: true
+---
+
+# Royal.FE.CRM Mandatory Governance
+
+Follow `AGENTS.md` and `docs/01-DEVELOPER-HANDBOOK.md` without exception:
+
+- **Boundaries**: Business BE code ONLY in `backend/Royal.Module.Crm/`; business FE code ONLY in `frontend/projects/feature-crm/src/lib/`. Never modify `sdk/`.
+- **SQL & EF Core (`8.0.11`)**: Tables ONLY in schema `crm` (`CRM_*`), read-only directory lookups ONLY via `.ToView(..., "directory")`, NO cross-schema FKs, NO `DROP TABLE`, use `IDbContextFactory<CrmDbContext>`, `.AsNoTracking()` + `.Select()`, Zero N+1, Safe Upsert (Anti-2627).
+- **Permissions**: Tag every API with `[RequireMenuPermission("CRM_...", PermissionBits.X)]` (NO `[AllowAnonymous]`), tag every FE page route with `data: { menuCode: 'CRM_...' }`, and gate action buttons with `*royalPermission`.
+- **UI/UX**: Check `.agents/templates/UI Element Template/` (Light & Dark mode). Use `@royal/admin-sdk` (`<app-table-data>`, `<app-royal-modal>`, `<app-royal-search-select>`). ZERO raw `<select>`, ZERO `primeng`, ZERO hardcoded hex surface/text colors (`var(--royal-*)` only), ZERO `[disabled]` on `formControlName`, ZERO Toast calls inside Services.
+- **Gate**: Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate-crm-rules.ps1` before completing work.

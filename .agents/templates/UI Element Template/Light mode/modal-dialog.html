@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Element — Modal Dialog (Light Mode)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="royal-theme.css" />
+</head>
+<body>
+  <button class="btn-trigger" data-bs-toggle="modal" data-bs-target="#royalModal"><i class="fas fa-plus me-1"></i> Mở Modal</button>
+
+  <div class="modal fade modal-royal" id="royalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-info-circle me-2" style="color:var(--royal-crimson);"></i> Tiêu đề Modal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Đây là nội dung mẫu cho modal dialog. Bạn có thể chèn bất kỳ markup nào ở đây.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn btn-primary">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <button type="button" class="template-theme-toggle" onclick="const r=document.documentElement;const d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark');document.body.classList.toggle('dark-mode',!d);">
+    <i class="fas fa-circle-half-stroke"></i> Light / Dark Preview
+  </button>
+
+  <!-- Angular Reference: <app-royal-modal [visible]="isOpen" (visibleChange)="isOpen = $event" [title]="'Tiêu đề'" [size]="'lg'" [maximizable]="true"> -->
+</body>
+</html>

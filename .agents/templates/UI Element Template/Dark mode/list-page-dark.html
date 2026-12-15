@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Dark Mode — Task Table &amp; Quiet Actions Mockup (So sánh Trực quan)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Light%20mode/royal-theme.css" />
+  <link rel="stylesheet" href="royal-theme-dark.css" />
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+      background: var(--royal-bg-page);
+      color: var(--royal-text-body);
+    }
+    .compare-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      background: #020617;
+      border-bottom: 1px solid #334155;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .mode-pill {
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .mode-pill.active {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      color: #082F49;
+      font-weight: 700;
+    }
+    .mode-pill.legacy.active {
+      background: #E11D48;
+      border-color: #E11D48;
+      color: #ffffff;
+    }
+
+    /* Progress Bar Refinement */
+    .prog-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--royal-bg-subtle);
+      overflow: hidden;
+      flex: 1;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .prog-fill.info { background: #38BDF8; }
+    .prog-fill.success { background: #34D399; }
+    .prog-fill.danger { background: #F87171; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .status-pill.info {
+      background: var(--royal-info-bg);
+      color: var(--royal-info);
+      border: 1px solid var(--royal-info-border);
+    }
+    .status-pill.success {
+      background: var(--royal-success-bg);
+      color: var(--royal-success);
+      border: 1px solid var(--royal-success-border);
+    }
+    .status-pill.danger {
+      background: var(--royal-danger-bg);
+      color: var(--royal-danger);
+      border: 1px solid var(--royal-danger-border);
+    }
+
+    /* Legacy "Before" Mode simulation to contrast directly with New UX */
+    body.legacy-overload .table-hover > tbody > tr:hover > *,
+    body.legacy-overload .table-hover > tbody > tr.demo-hovered > * {
+      background-color: #fae4e4 !important;
+      border-bottom: 2px solid #ca0122 !important;
+      color: #e2e8f0 !important;
+    }
+    body.legacy-overload .btn-action {
+      border-color: #E11D48 !important;
+      color: #FB7185 !important;
+    }
+    body.legacy-overload .btn-wbs-pill {
+      border-color: #E11D48 !important;
+      color: #FB7185 !important;
+      background: rgba(225, 29, 72, 0.14) !important;
+    }
+    body.legacy-overload .badge-role-manager {
+      background: rgba(225, 29, 72, 0.18) !important;
+      border-color: rgba(225, 29, 72, 0.4) !important;
+      color: #FB7185 !important;
+    }
+    body.legacy-overload .prog-fill.info { background: #E11D48 !important; }
+
+    /* Highlighted demo hover row in New UX Mode (Neutral Slate, crisp contrast) */
+    body:not(.legacy-overload) .table-hover > tbody > tr.demo-hovered > * {
+      background-color: var(--royal-bg-row-hover) !important;
+      color: var(--royal-text-title) !important;
+      box-shadow: inset 2px 0 0 #38BDF8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Comparison Bar -->
+  <div class="compare-topbar">
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="badge bg-info text-dark fw-bold">UI/UX DARK MODE REFINEMENT</span>
+      <span class="small text-light">Chọn chế độ xem (hoặc rê chuột trực tiếp lên các dòng):</span>
+      <button type="button" class="mode-pill active" id="btnNewUx" onclick="setUxMode('new')">
+        <i class="fas fa-check-circle me-1"></i> Đề xuất Mới: Quiet Actions + Hover Slate
+      </button>
+      <button type="button" class="mode-pill legacy" id="btnOldUx" onclick="setUxMode('legacy')">
+        <i class="fas fa-exclamation-triangle me-1"></i> Hiện trạng Cũ: Nhiều Đỏ + Hover Hồng (#fae4e4)
+      </button>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="dark-mode-shell-preview.html" class="btn btn-sm btn-royal-surface">
+        <i class="fas fa-columns me-1"></i> Full App Shell
+      </a>
+    </div>
+  </div>
+
+  <div class="container-fluid p-3">
+    <!-- Toolbar with ONLY 1 Primary Crimson CTA -->
+    <div class="card card-royal card-outline-crimson mb-3 overflow-visible">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="fas fa-list-check me-2 text-crimson"></i>I. Công việc thực hiện
+          <span class="badge ms-2" style="background:var(--royal-bg-subtle); color:var(--royal-text-secondary); border:1px solid var(--royal-border);">35 công việc</span>
+        </h5>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <button type="button" class="btn btn-sm btn-royal-surface"><i class="fas fa-file-export text-success me-1"></i> Xuất / In</button>
+          <button type="button" class="btn btn-sm btn-crimson"><i class="fas fa-plus me-1"></i> Thêm việc / Kế hoạch</button>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th style="width:48px;" class="text-center">STT</th>
+                <th>Công việc / Giải pháp / Ghi chú</th>
+                <th style="width:185px;">Người thực hiện</th>
+                <th style="width:220px;">Dự án / Danh mục</th>
+                <th style="width:155px;">Thời hạn</th>
+                <th style="width:190px;">% Tiến độ &amp; Trạng thái</th>
+                <th style="width:92px;" class="text-center">Mốc WBS</th>
+                <th style="width:110px;" class="text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center text-muted">7</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color:var(--royal-info);">Kiểm tra tình trạng Camera Golf LA</a>
+                    <span class="badge-role-manager"><i class="fas fa-user-tie"></i> QL Giao</span>
+                  </div>
+                  <div class="small text-muted mt-1"><i class="fas fa-lightbulb me-1 opacity-75"></i>Kiểm tra lại tình trạng Camera khách sạn 1 và 2.</div>
+                </td>
+                <td>
+                  <span class="badge" style="background:var(--royal-bg-subtle); color:var(--royal-text-title); border:1px solid var(--royal-border);">
+                    <i class="fas fa-crown text-warning me-1"></i>Nguyễn Thiện M...
+                  </span>
+                </td>
+                <td>
+                  <div class="small fw-semibold"><i class="fas fa-folder text-warning me-1"></i>HỖ TRỢ KỸ THUẬT &amp; THIẾT BỊ</div>
+                </td>
+                <td>
+                  <div class="small text-muted" style="font-size:11px;">Bắt đầu: 01/12/2026</div>
+                  <div class="small fw-semibold">20/12/2026</div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <div class="prog-track"><div class="prog-fill info" style="width:50%;"></div></div>
+                    <span class="small font-monospace fw-semibold">50%</span>
+                  </div>
+                  <span class="status-pill info"><i class="fas fa-spinner fa-spin" style="font-size:9px;"></i> Đang thực hiện</span>
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn-wbs-pill" title="Không có mốc con"><i class="fas fa-sitemap" style="font-size:10px;"></i> 0</button>
+                </td>
+                <td class="text-center">
+                  <div class="d-inline-flex gap-1">
+                    <button type="button" class="btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="btn-action copy" title="Sao chép"><i class="fas fa-copy"></i></button>
+                    <button type="button" class="btn-action danger" title="Xóa"><i class="fas fa-trash-alt"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="text-center text-muted">8</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color:var(--royal-info);">Thi công mới MCC VP600</a>
+                    <span class="badge-role-manager"><i class="fas fa-user-tie"></i> QL Giao</span>
+                  </div>
+                  <div class="small text-muted mt-1"><i class="fas fa-check-double me-1 text-success"></i>Đã bàn giao &amp; nghiệm thu vận hành.</div>
+                </td>
+                <td>
+                  <span class="badge" style="background:var(--royal-bg-subtle); color:var(--royal-text-title); border:1px solid var(--royal-border);">
+                    <i class="fas fa-crown text-warning me-1"></i>Nguyễn Hoàng L...
+                  </span>
+                </td>
+                <td>
+                  <div class="small fw-semibold"><i class="fas fa-project-diagram text-info me-1"></i>Văn Phòng Royal Group</div>
+                </td>
+                <td>
+                  <div class="small text-muted" style="font-size:11px;">Bắt đầu: 07/12/2026</div>
+                  <div class="small fw-semibold">21/12/2026</div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <div class="prog-track"><div class="prog-fill success" style="width:100%;"></div></div>
+                    <span class="small font-monospace fw-bold" style="color:var(--royal-success);">100%</span>
+                  </div>
+                  <span class="status-pill success"><i class="fas fa-check-circle" style="font-size:9px;"></i> Hoàn thành</span>
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn-wbs-pill" title="0 mốc WBS"><i class="fas fa-sitemap" style="font-size:10px;"></i> 0</button>
+                </td>
+                <td class="text-center">
+                  <div class="d-inline-flex gap-1">
+                    <button type="button" class="btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="btn-action copy" title="Sao chép"><i class="fas fa-copy"></i></button>
+                    <button type="button" class="btn-action danger" title="Xóa"><i class="fas fa-trash-alt"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Simulated Hovered Row (Matches Row 10 from screenshot!) -->
+              <tr class="demo-hovered">
+                <td class="text-center text-muted">9</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color:var(--royal-info);">Cập nhật danh mục tài liệu vận hành P.cntt (Row đang Hover)</a>
+                    <span class="badge-role-manager"><i class="fas fa-user-tie"></i> QL Giao</span>
+                  </div>
+                  <div class="small text-muted mt-1">Hover dịu bằng Neutral Slate — giữ nguyên 100% tương phản chữ trắng/xám.</div>
+                </td>
+                <td>
+                  <span class="badge" style="background:var(--royal-bg-subtle); color:var(--royal-text-title); border:1px solid var(--royal-border);">
+                    <i class="fas fa-crown text-warning me-1"></i>Trương Ngọc Ninh
+                  </span>
+                </td>
+                <td>
+                  <div class="small fw-semibold"><i class="fas fa-folder text-warning me-1"></i>QUẢN TRỊ CNTT &amp; CHÍNH SÁCH</div>
+                </td>
+                <td>
+                  <div class="small text-muted" style="font-size:11px;">Bắt đầu: 16/11/2026</div>
+                  <div class="small fw-semibold">25/12/2026</div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <div class="prog-track"><div class="prog-fill info" style="width:50%;"></div></div>
+                    <span class="small font-monospace fw-semibold">50%</span>
+                  </div>
+                  <span class="status-pill info"><i class="fas fa-spinner" style="font-size:9px;"></i> Đang thực hiện</span>
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn-wbs-pill active" title="18 mốc WBS"><i class="fas fa-sitemap" style="font-size:10px;"></i> 18</button>
+                </td>
+                <td class="text-center">
+                  <div class="d-inline-flex gap-1">
+                    <button type="button" class="btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="btn-action copy" title="Sao chép"><i class="fas fa-copy"></i></button>
+                    <button type="button" class="btn-action danger" title="Xóa"><i class="fas fa-trash-alt"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Genuine Overdue Row (Only real risks use Red Signal!) -->
+              <tr>
+                <td class="text-center text-muted">10</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color:var(--royal-info);">Rà soát bảo mật cổng API Gateway (Ví dụ việc Quá hạn thật)</a>
+                    <span class="status-pill danger"><i class="fas fa-exclamation-triangle" style="font-size:9px;"></i> Trễ 3 ngày</span>
+                  </div>
+                  <div class="small text-muted mt-1">Chỉ công việc trễ hạn / nút xóa mới dùng sắc Đỏ cảnh báo, mắt lập tức nhận ra!</div>
+                </td>
+                <td>
+                  <span class="badge" style="background:var(--royal-bg-subtle); color:var(--royal-text-title); border:1px solid var(--royal-border);">
+                    <i class="fas fa-crown text-warning me-1"></i>Hoàng Quốc Duy
+                  </span>
+                </td>
+                <td>
+                  <div class="small fw-semibold"><i class="fas fa-project-diagram text-info me-1"></i>Bảo mật hệ thống</div>
+                </td>
+                <td>
+                  <div class="small text-muted" style="font-size:11px;">Bắt đầu: 01/12/2026</div>
+                  <div class="small fw-bold" style="color:var(--royal-danger);">07/12/2026</div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <div class="prog-track"><div class="prog-fill danger" style="width:40%;"></div></div>
+                    <span class="small font-monospace fw-bold" style="color:var(--royal-danger);">40%</span>
+                  </div>
+                  <span class="status-pill danger"><i class="fas fa-clock" style="font-size:9px;"></i> Quá hạn</span>
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn-wbs-pill" title="4 mốc WBS"><i class="fas fa-sitemap" style="font-size:10px;"></i> 4</button>
+                </td>
+                <td class="text-center">
+                  <div class="d-inline-flex gap-1">
+                    <button type="button" class="btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="btn-action copy" title="Sao chép"><i class="fas fa-copy"></i></button>
+                    <button type="button" class="btn-action danger" title="Xóa"><i class="fas fa-trash-alt"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="small">Hiển thị <strong>7</strong> đến <strong>10</strong> của <strong>35</strong> kết quả</span>
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-royal-surface">&laquo;</button>
+          <button type="button" class="btn btn-sm btn-crimson">1</button>
+          <button type="button" class="btn btn-sm btn-royal-surface">2</button>
+          <button type="button" class="btn btn-sm btn-royal-surface">3</button>
+          <button type="button" class="btn btn-sm btn-royal-surface">&raquo;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setUxMode(mode) {
+      const b = document.body;
+      const btnNew = document.getElementById('btnNewUx');
+      const btnOld = document.getElementById('btnOldUx');
+      if (mode === 'legacy') {
+        b.classList.add('legacy-overload');
+        btnNew.classList.remove('active');
+        btnOld.classList.add('active');
+      } else {
+        b.classList.remove('legacy-overload');
+        btnOld.classList.remove('active');
+        btnNew.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
